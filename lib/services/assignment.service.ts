@@ -105,7 +105,9 @@ export async function runAssignment(
             return afterAssignmentB - afterAssignmentA;
           }
 
-          return a.id.localeCompare(b.id);
+          if (a.id < b.id) return -1;
+          if (a.id > b.id) return 1;
+          return 0;
         });
 
       if (eligibleAgents.length === 0) {

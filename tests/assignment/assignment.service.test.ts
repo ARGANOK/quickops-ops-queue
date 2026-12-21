@@ -211,4 +211,19 @@ describe("Assignment service", () => {
     expect(highPriority?.assignedAgentId).toBe("A1");
     expect(lowPriority?.unassignedReason).toBe("no_capacity");
   });
+
+  it("breaks ties using deterministic code-unit order", async () => {
+    await createAgent("a1", 5, ["api"]);
+    await createAgent("B1", 5, ["api"]);
+
+    await createRequest("R1", "api", 2);
+
+    const result = await runAssignment(testPrisma);
+    const request = await testPrisma.request.findUnique({
+      where: { id: "R1" },
+    });
+
+    expect(result.assignedCount).toBe(1);
+    expect(request?.assignedAgentId).toBe("B1");
+  });
 });

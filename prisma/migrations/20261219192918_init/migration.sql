@@ -25,7 +25,7 @@ CREATE TABLE "requests" (
     "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "assignedAgentId" TEXT,
     "unassignedReason" TEXT,
-    CONSTRAINT "requests_assignedAgentId_fkey" FOREIGN KEY ("assignedAgentId") REFERENCES "agents" ("id") ON DELETE RESTRICT ON UPDATE CASCADE
+    CONSTRAINT "requests_assignedAgentId_fkey" FOREIGN KEY ("assignedAgentId") REFERENCES "agents" ("id") ON DELETE RESTRICT ON UPDATE CASCADE,
     CONSTRAINT "request_assignment_state_check"
     CHECK (
         NOT (
