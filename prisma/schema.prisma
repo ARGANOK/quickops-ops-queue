@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Agent {
+  id        String       @id
+  name      String
+  capacity  Int
+  skills    AgentSkill[]
+  requests  Request[]
+  createdAt DateTime     @default(now())
+
+  @@map("agents")
+}
+
+model AgentSkill {
+  agentId String
+  skill   String
+
+  agent Agent @relation(fields: [agentId], references: [id], onDelete: Cascade)
+
+  @@id([agentId, skill])
+  @@index([skill])
+  @@map("agent_skills")
+}
+
+model Request {
+  id               String   @id
+  title            String
+  priority         Int
+  skill            String
+  effortPoints     Int
+  createdAt        DateTime @default(now())
+
+  assignedAgentId  String?
+  unassignedReason String?
+
+  assignedAgent Agent? @relation(fields: [assignedAgentId], references: [id], onDelete: Restrict)
+
+  @@index([priority, createdAt, id])
+  @@index([assignedAgentId])
+  @@map("requests")
+}
